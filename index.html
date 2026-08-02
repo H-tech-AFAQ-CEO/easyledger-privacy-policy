@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyLedger — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151f;
+    --ink-soft:#1b2030;
+    --parchment:#f1e8d6;
+    --parchment-dim:#e8dcc2;
+    --gold:#c9a227;
+    --gold-dim:#a5842011;
+    --green-deep:#123527;
+    --green-line:#2f6e52;
+    --rule-red:#9c3b3b;
+    --ink-text:#20241f;
+    --muted:#5b5643;
+    --display: 'Fraunces', serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgba(201,162,39,0.08), transparent 55%),
+      radial-gradient(ellipse at 80% 110%, rgba(47,110,82,0.10), transparent 55%);
+    font-family:var(--body);
+    color:var(--ink-text);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Cover / Hero ---------- */
+  .cover{
+    max-width:920px;
+    margin:0 auto;
+    padding:64px 32px 40px;
+    text-align:center;
+    color:var(--parchment);
+  }
+  .seal{
+    width:88px;height:88px;
+    margin:0 auto 28px;
+    border:1.5px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    opacity:0;
+    animation:sealIn 900ms ease-out 150ms forwards;
+  }
+  .seal::before{
+    content:"";
+    position:absolute;
+    inset:7px;
+    border:1px solid rgba(201,162,39,0.5);
+    border-radius:50%;
+  }
+  .seal svg{width:34px;height:34px;stroke:var(--gold);}
+  @keyframes sealIn{
+    from{opacity:0; transform:scale(0.85);}
+    to{opacity:1; transform:scale(1);}
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0.9;
+    margin:0 0 18px;
+  }
+  h1.title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .subtitle{
+    font-family:var(--body);
+    font-size:1.05rem;
+    color:#cfc7ae;
+    max-width:520px;
+    margin:0 auto 30px;
+    line-height:1.6;
+  }
+  .meta-row{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    color:#a79c78;
+    text-transform:uppercase;
+    flex-wrap:wrap;
+  }
+  .meta-row span{display:flex; align-items:center; gap:8px;}
+  .meta-row .dot{width:4px;height:4px;background:var(--green-line);border-radius:50%;display:inline-block;}
+
+  /* ---------- Ledger page ---------- */
+  .ledger-wrap{
+    max-width:920px;
+    margin:36px auto 100px;
+    padding:0 20px;
+  }
+  .ledger{
+    background:var(--parchment);
+    background-image:
+      repeating-linear-gradient(
+        transparent, transparent 41px,
+        rgba(32,36,31,0.07) 41px, rgba(32,36,31,0.07) 42px
+      );
+    background-position: 0 118px;
+    border-radius:2px;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,0.65), 0 2px 0 rgba(255,255,255,0.04) inset;
+    position:relative;
+    padding:0 0 10px;
+    overflow:hidden;
+  }
+  .ledger::before{ /* red margin rule */
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    left:76px;
+    width:1px;
+    background:var(--rule-red);
+    opacity:0.55;
+  }
+  .ledger-head{
+    padding:34px 44px 26px 96px;
+    border-bottom:1px solid rgba(32,36,31,0.16);
+  }
+  .ledger-head .book-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--green-line);
+    margin:0 0 6px;
+  }
+  .ledger-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.7rem;
+    margin:0;
+    color:var(--ink-text);
+  }
+
+  .entry{
+    display:grid;
+    grid-template-columns:76px 1fr;
+    padding:30px 44px 30px 0;
+    border-bottom:1px solid rgba(32,36,31,0.13);
+  }
+  .entry:last-child{border-bottom:none;}
+  .folio{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    padding-top:3px;
+    text-align:right;
+    padding-right:16px;
+    letter-spacing:0.02em;
+  }
+  .entry-body{padding-left:20px;}
+  .entry-body h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.22rem;
+    margin:0 0 10px;
+    color:var(--ink-text);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .entry-body h3 .tag{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--parchment);
+    background:var(--green-deep);
+    padding:3px 8px;
+    border-radius:2px;
+    font-weight:500;
+  }
+  .entry-body p{
+    margin:0 0 12px;
+    line-height:1.72;
+    font-size:1rem;
+    color:#3a3626;
+  }
+  .entry-body ul{
+    margin:0 0 12px;
+    padding-left:20px;
+    color:#3a3626;
+  }
+  .entry-body li{
+    margin-bottom:7px;
+    line-height:1.6;
+  }
+  .entry-body a{
+    color:var(--green-line);
+    text-decoration-color:rgba(47,110,82,0.4);
+    text-underline-offset:3px;
+  }
+  .entry-body a:hover{ color:var(--rule-red); }
+
+  .no-data-strip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:var(--green-line);
+    background:rgba(47,110,82,0.09);
+    border:1px solid rgba(47,110,82,0.28);
+    padding:6px 12px;
+    border-radius:2px;
+    margin-top:2px;
+  }
+  .no-data-strip svg{width:13px;height:13px;stroke:var(--green-line);flex-shrink:0;}
+
+  /* ---------- Footer / colophon ---------- */
+  .colophon{
+    text-align:center;
+    padding:40px 20px 0;
+    color:#8a8264;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.05em;
+  }
+  .colophon a{ color:var(--gold); text-decoration:none; }
+  .colophon a:hover{ text-decoration:underline; }
+  .colophon .rule{
+    width:60px;height:1px;
+    background:var(--gold);
+    opacity:0.4;
+    margin:0 auto 18px;
+  }
+
+  @media (max-width:600px){
+    .ledger::before{left:56px;}
+    .ledger-head{padding:28px 22px 22px 68px;}
+    .entry{grid-template-columns:56px 1fr; padding:24px 22px 24px 0;}
+    .entry-body{padding-left:14px;}
+    .meta-row{gap:16px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Book of Record · Privacy Ledger</p>
+    <h1 class="title">Your <em>Khata</em>,<br>kept off the books.</h1>
+    <p class="subtitle">EasyLedger keeps customer accounts and transactions on your device, not on our servers. This page is the full account of what we do — and don't — collect.</p>
+    <div class="meta-row">
+      <span><span class="dot"></span>Effective 2 August 2026</span>
+      <span><span class="dot"></span>No account required</span>
+      <span><span class="dot"></span>Nothing stored on our servers</span>
+    </div>
+  </header>
+
+  <main class="ledger-wrap">
+    <div class="ledger">
+      <div class="ledger-head">
+        <p class="book-label">Folio Register — 7 Entries</p>
+        <h2>Privacy Policy</h2>
+      </div>
+
+      <div class="entry">
+        <div class="folio">01</div>
+        <div class="entry-body">
+          <h3>Information We Collect</h3>
+          <p>EasyLedger does not require you to create an account or sign in. We do not collect or store personal information on our servers.</p>
+          <p>All ledger data — customer names, transaction records, and your selected currency — stays on your device, in your keeping.</p>
+          <div class="no-data-strip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7z"/></svg>
+            No server-side account, no login, no collection
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">02</div>
+        <div class="entry-body">
+          <h3>How Your Data Is Used <span class="tag">On-device</span></h3>
+          <p>Your data is used only to run the app you opened it for:</p>
+          <ul>
+            <li>Managing customer khatas (ledgers)</li>
+            <li>Recording credit and debit transactions</li>
+            <li>Viewing balances and transaction history</li>
+            <li>Using your selected currency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">03</div>
+        <div class="entry-body">
+          <h3>Data Sharing</h3>
+          <p>EasyLedger does not sell, share, or transmit your personal or business data to third parties. What's in your ledger stays in your ledger.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">04</div>
+        <div class="entry-body">
+          <h3>Data Security</h3>
+          <p>Your data remains on your device. We recommend protecting it with a passcode or biometric lock, since your ledger is only as safe as the device it lives on.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">05</div>
+        <div class="entry-body">
+          <h3>Children's Privacy</h3>
+          <p>EasyLedger is not intended for children under the age of 13.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">06</div>
+        <div class="entry-body">
+          <h3>Changes to This Policy</h3>
+          <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page, dated at the top of this ledger.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="folio">07</div>
+        <div class="entry-body">
+          <h3>Contact Us</h3>
+          <p>Questions about this policy can be sent directly to <a href="mailto:support@easyledger.app">support@easyledger.app</a>.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="rule"></div>
+    <p>EasyLedger — a personal business ledger, kept privately.</p>
+  </footer>
+
+</body>
+</html>
